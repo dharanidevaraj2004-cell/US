@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Valentine 💖</title>
+
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  overflow:hidden;
+}
+
+.slide{
+  display:none;
+  height:100vh;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+.active{display:flex}
+
+.box{
+  background:white;
+  padding:30px;
+  border-radius:25px;
+  max-width:650px;
+  width:100%;
+  position:relative;
+  z-index:2;
+}
+
+h1,h2{color:#c2185b}
+
+button{
+  padding:12px 26px;
+  margin:10px;
+  border:none;
+  border-radius:25px;
+  background:#ff4081;
+  color:white;
+  font-size:17px;
+  cursor:pointer;
+}
+
+/* ❤️ Floating Hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:22px;
+  animation:float 6s linear forwards;
+  opacity:0.8;
+}
+@keyframes float{
+  to{
+    transform:translateY(-110vh);
+    opacity:0;
+  }
+}
+
+/* Polaroid */
+.polaroids{
+  display:flex;
+  gap:30px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin-top:25px;
+}
+.polaroid{
+  background:white;
+  padding:12px 12px 30px;
+  width:170px;
+  border-radius:12px;
+  box-shadow:0 10px 22px rgba(0,0,0,.25);
+}
+.polaroid img{
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  border-radius:8px;
+}
+
+/* Song note */
+.song-note{
+  background:#ffe4ec;
+  padding:18px;
+  border-radius:15px;
+  margin:20px 0;
+  color:#c2185b;
+}
+
+textarea{
+  width:100%;
+  height:80px;
+  border-radius:12px;
+  border:1px solid #ffb6c1;
+  padding:10px;
+  resize:none;
+}
+
+/* 💬 WhatsApp bubble */
+.chat{
+  background:#dcf8c6;
+  padding:14px 18px;
+  border-radius:18px 18px 4px 18px;
+  max-width:80%;
+  margin:20px auto 0;
+  text-align:left;
+  position:relative;
+}
+.time{
+  font-size:12px;
+  color:#555;
+  text-align:right;
+  margin-top:4px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Intro -->
+<div class="slide active" id="s1">
+  <div class="box">
+    <h1>Hey GUNDAA 💖</h1>
+    <p>Before you say anything… I want to show you something special 🥹</p>
+    <button onclick="go(2)">Continue</button>
+  </div>
+</div>
+
+<!-- Valentine -->
+<div class="slide" id="s2">
+  <div class="box">
+    <h1>Will you be my forever Valentine? 💘</h1>
+    <button onclick="yesValentine()">Yes 💖</button>
+    <button onclick="alert('NO is disabled forever 😜')">No</button>
+  </div>
+</div>
+
+<!-- Wish -->
+<div class="slide" id="s3">
+  <div class="box">
+    <h1> Cheers to 3rd Valentine’s Day ❤️</h1>
+    <p>Thank you for everything 
+
+       I LOVEE DI GUNDUU always😘.</p>
+    <button onclick="go(4)">Continue</button>
+  </div>
+</div>
+
+<!-- Gifts -->
+<div class="slide" id="s4">
+  <div class="box">
+    <h2> I have Something for you 💝</h2>
+    <button onclick="startQuiz()">📝A test</button>
+    <button onclick="go(8)">🖼️ Our journey</button>
+    <button onclick="go(9)">🎶 Our song</button>
+  </div>
+</div>
+
+<!-- Quiz -->
+<div class="slide" id="quiz">
+  <div class="box">
+    <h2 id="q"></h2>
+    <button onclick="answer(0)" id="a"></button>
+    <button onclick="answer(1)" id="b"></button>
+  </div>
+</div>
+
+<div class="slide" id="result">
+  <div class="box">
+    <h2 id="scoreText"></h2>
+    <p id="funny"></p>
+    <button onclick="go(4)">Back</button>
+  </div>
+</div>
+
+<!-- Images -->
+<div class="slide" id="s8">
+  <div class="box">
+    <h2>Look at this cuties 🥹💖</h2>
+    <div class="polaroids">
+      <div class="polaroid"><img src="img1.jpeg"></div>
+      <div class="polaroid"><img src="img2.jpeg"></div>
+      <div class="polaroid"><img src="img3.jpeg"></div>
+    </div>
+    <button onclick="go(4)">Back</button>
+  </div>
+</div>
+
+<!-- Song -->
+<div class="slide" id="s9">
+  <div class="box">
+    <h2>This lines reminds me of you ❤️</h2>
+    <div class="song-note">
+                           உன் போன்ற இளைஞனை…
+                           மனம் ஏற்காமல் மறுப்பதே பிழை…</div>
+    <audio controls src="music.mp3"></audio><br><br>
+    <textarea id="loveMsg" placeholder="Type anything you want to say... 💌"></textarea>
+    <br><br>
+    <button onclick="saveMessage()">Continue</button>
+  </div>
+</div>
+
+<!-- Final -->
+<div class="slide" id="s10">
+  <div class="box">
+    <h1>Forever Us 💕</h1>
+    <div id="chatBox"></div>
+  </div>
+</div>
+
+<script>
+function go(n){
+  document.querySelector('.active').classList.remove('active');
+  (document.getElementById('s'+n)||document.getElementById(n)).classList.add('active');
+}
+
+/* ❤️ Confetti hearts */
+function yesValentine(){
+  for(let i=0;i<25;i++){
+    let h=document.createElement('div');
+    h.className='heart';
+    h.innerText='❤️';
+    h.style.left=Math.random()*100+'vw';
+    h.style.animationDuration=4+Math.random()*3+'s';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  }
+  setTimeout(()=>go(3),900);
+}
+
+/* Save message */
+function saveMessage(){
+  let msg=document.getElementById('loveMsg').value.trim();
+  if(!msg) msg="No matter what, it’s always us 💕";
+  document.getElementById('chatBox').innerHTML=
+    `<div class="chat">${msg}<div class="time">❤ just now</div></div>`;
+  go(10);
+}
+
+/* Quiz */
+const quiz=[
+ {q:"Who is boss in our relationship?",o:["Me (manoj)","Always you 😍"],c:1},
+ {q:"Who fights more?",o:["Me (manoj) 😉","You"],c:0},
+ {q:"Where do you live forever?",o:["In my heart 💕","Sonic pro 🤣"],c:0}
+];
+let i=0,score=0;
+
+function startQuiz(){i=0;score=0;showQ()}
+function showQ(){
+  document.querySelector('.active').classList.remove('active');
+  quizDiv=document.getElementById('quiz');
+  quizDiv.classList.add('active');
+  q.innerText=quiz[i].q;
+  a.innerText=quiz[i].o[0];
+  b.innerText=quiz[i].o[1];
+}
+function answer(x){
+  if(x===quiz[i].c)score++;
+  i++; i<quiz.length?showQ():showResult();
+}
+function showResult(){
+  document.querySelector('.active').classList.remove('active');
+  document.getElementById('result').classList.add('active');
+  scoreText.innerText=`Score: ${score}/3 💖`;
+  funny.innerText=score===3?"Thats my man 😍":"Still mine 😜";
+}
+</script>
+
+</body>
+</html>
